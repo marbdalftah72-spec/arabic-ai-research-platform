@@ -1,0 +1,511 @@
+{
+  "platform": "arabic-ai-research",
+  "version": "0.1.0",
+  "generated_at": "2026-12-18T16:10:47+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-57-generic-x86_64-with-glibc2.39"
+  },
+  "scope": "Research platform on tiny hand-written demo datasets. No foundation model is trained; numbers are smoke-test / regression signals, not published-benchmark results.",
+  "modules": {
+    "corpus": {
+      "available": true,
+      "module": "arabic_ai.corpus",
+      "error": null,
+      "engine": "sibling module"
+    },
+    "dialect": {
+      "available": true,
+      "module": "arabic_ai.dialect",
+      "error": null,
+      "engine": "sibling module"
+    },
+    "rag": {
+      "available": true,
+      "module": "arabic_ai.rag",
+      "error": null,
+      "engine": "sibling module"
+    },
+    "retrieval": {
+      "available": true,
+      "module": "arabic_ai.retrieval",
+      "error": null,
+      "engine": "sibling module"
+    },
+    "evaluation": {
+      "available": true,
+      "module": "arabic_ai.eval_harness",
+      "error": null,
+      "engine": "sibling module"
+    },
+    "ocr": {
+      "available": true,
+      "module": "arabic_ai.ocr_correct",
+      "error": null,
+      "engine": "sibling module"
+    },
+    "speech": {
+      "available": true,
+      "module": "arabic_ai.speech_eval",
+      "error": null,
+      "engine": "sibling module"
+    }
+  },
+  "corpus": {
+    "dataset": "demo dataset (tiny, hand-written; not a benchmark corpus)",
+    "documents": 18,
+    "tokens": 710,
+    "types": 511,
+    "type_token_ratio": 0.7197,
+    "avg_tokens_per_document": 39.44,
+    "dialects": {
+      "msa": 13,
+      "egyptian": 1,
+      "levantine": 1,
+      "gulf": 1,
+      "maghrebi": 1,
+      "iraqi": 1
+    },
+    "domains": {
+      "nlp": 1,
+      "rag": 1,
+      "ocr": 1,
+      "speech": 1,
+      "dialect": 1,
+      "evaluation": 1,
+      "daily": 5,
+      "corpus": 1,
+      "embeddings": 1,
+      "morphology": 1,
+      "translation": 1,
+      "ethics": 1,
+      "retrieval": 1,
+      "summarization": 1
+    }
+  },
+  "retrieval_rag": {
+    "dataset": "demo dataset (tiny, hand-written; not a benchmark corpus)",
+    "questions": 16,
+    "leaderboard": [
+      {
+        "system": "bm25",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "keyword_f1": 0.2524,
+        "abstention_accuracy": 1.0
+      },
+      {
+        "system": "tfidf",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "keyword_f1": 0.1887,
+        "abstention_accuracy": 1.0
+      },
+      {
+        "system": "keyword",
+        "recall_at_1": 0.8571,
+        "recall_at_3": 1.0,
+        "mrr": 0.9167,
+        "keyword_f1": 0.2434,
+        "abstention_accuracy": 1.0
+      }
+    ],
+    "note": "Measured live on the tiny demo QA set; not comparable to published Arabic NLP benchmarks."
+  },
+  "dialect": {
+    "dataset": "demo dataset (tiny, hand-written; not a benchmark corpus)",
+    "documents": 18,
+    "builtin_heuristic": {
+      "accuracy": 0.5556,
+      "correct": 10,
+      "rows": [
+        {
+          "id": "doc-01",
+          "gold": "msa",
+          "predicted": "msa",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "doc-02",
+          "gold": "msa",
+          "predicted": "msa",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "doc-03",
+          "gold": "msa",
+          "predicted": "unknown",
+          "confidence": 0.0,
+          "correct": false
+        },
+        {
+          "id": "doc-04",
+          "gold": "msa",
+          "predicted": "msa",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "doc-05",
+          "gold": "msa",
+          "predicted": "unknown",
+          "confidence": 0.0,
+          "correct": false
+        },
+        {
+          "id": "doc-06",
+          "gold": "msa",
+          "predicted": "msa",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "doc-07",
+          "gold": "egyptian",
+          "predicted": "egyptian",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "doc-08",
+          "gold": "levantine",
+          "predicted": "levantine",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "doc-09",
+          "gold": "gulf",
+          "predicted": "gulf",
+          "confidence": 0.8333,
+          "correct": true
+        },
+        {
+          "id": "doc-10",
+          "gold": "maghrebi",
+          "predicted": "maghrebi",
+          "confidence": 0.98,
+          "correct": true
+        },
+        {
+          "id": "doc-11",
+          "gold": "iraqi",
+          "predicted": "iraqi",
+          "confidence": 0.8214,
+          "correct": true
+        },
+        {
+          "id": "doc-12",
+          "gold": "msa",
+          "predicted": "unknown",
+          "confidence": 0.0,
+          "correct": false
+        },
+        {
+          "id": "doc-13",
+          "gold": "msa",
+          "predicted": "msa",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "doc-14",
+          "gold": "msa",
+          "predicted": "unknown",
+          "confidence": 0.0,
+          "correct": false
+        },
+        {
+          "id": "doc-15",
+          "gold": "msa",
+          "predicted": "unknown",
+          "confidence": 0.0,
+          "correct": false
+        },
+        {
+          "id": "doc-16",
+          "gold": "msa",
+          "predicted": "unknown",
+          "confidence": 0.0,
+          "correct": false
+        },
+        {
+          "id": "doc-17",
+          "gold": "msa",
+          "predicted": "unknown",
+          "confidence": 0.0,
+          "correct": false
+        },
+        {
+          "id": "doc-18",
+          "gold": "msa",
+          "predicted": "unknown",
+          "confidence": 0.0,
+          "correct": false
+        }
+      ]
+    },
+    "sibling_classifier": {
+      "module": "arabic_ai.dialect",
+      "accuracy": 1.0,
+      "correct": 18,
+      "rows": [
+        {
+          "id": "doc-01",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-02",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-03",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-04",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-05",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-06",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-07",
+          "gold": "egyptian",
+          "predicted": "egyptian",
+          "correct": true
+        },
+        {
+          "id": "doc-08",
+          "gold": "levantine",
+          "predicted": "levantine",
+          "correct": true
+        },
+        {
+          "id": "doc-09",
+          "gold": "gulf",
+          "predicted": "gulf",
+          "correct": true
+        },
+        {
+          "id": "doc-10",
+          "gold": "maghrebi",
+          "predicted": "maghrebi",
+          "correct": true
+        },
+        {
+          "id": "doc-11",
+          "gold": "iraqi",
+          "predicted": "iraqi",
+          "correct": true
+        },
+        {
+          "id": "doc-12",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-13",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-14",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-15",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-16",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-17",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        },
+        {
+          "id": "doc-18",
+          "gold": "msa",
+          "predicted": "msa",
+          "correct": true
+        }
+      ],
+      "note": "Trained on its own bundled demo examples; the demo documents here are not its training set, but both are tiny hand-written sets — treat as a smoke test."
+    }
+  },
+  "ocr": {
+    "dataset": "demo dataset (tiny, hand-written; not a benchmark corpus)",
+    "pairs": 8,
+    "engine": "built-in demo dictionary corrector",
+    "exact_match_before": 0.0,
+    "exact_match_after": 1.0,
+    "mean_cer_before": 0.0954,
+    "mean_cer_after": 0.0,
+    "rows": [
+      {
+        "corrupted": "الذكاء الاصطناعى يعالج اللغه العربيه",
+        "expected": "الذكاء الاصطناعي يعالج اللغة العربية",
+        "corrected": "الذكاء الاصطناعي يعالج اللغة العربية",
+        "exact": true,
+        "cer_before": 0.0938,
+        "cer_after": 0.0,
+        "corrections": 3
+      },
+      {
+        "corrupted": "المدرسه الكبيره في المدينه",
+        "expected": "المدرسة الكبيرة في المدينة",
+        "corrected": "المدرسة الكبيرة في المدينة",
+        "exact": true,
+        "cer_before": 0.1304,
+        "cer_after": 0.0,
+        "corrections": 3
+      },
+      {
+        "corrupted": "الكتابه الصحيحه مهمه للبحث",
+        "expected": "الكتابة الصحيحة مهمة للبحث",
+        "corrected": "الكتابة الصحيحة مهمة للبحث",
+        "exact": true,
+        "cer_before": 0.1304,
+        "cer_after": 0.0,
+        "corrections": 3
+      },
+      {
+        "corrupted": "هذه الجامعه تدرس علوم الحاسوب",
+        "expected": "هذه الجامعة تدرس علوم الحاسوب",
+        "corrected": "هذه الجامعة تدرس علوم الحاسوب",
+        "exact": true,
+        "cer_before": 0.04,
+        "cer_after": 0.0,
+        "corrections": 1
+      },
+      {
+        "corrupted": "المعلومات متوفره في المكتبه",
+        "expected": "المعلومات متوفرة في المكتبة",
+        "corrected": "المعلومات متوفرة في المكتبة",
+        "exact": true,
+        "cer_before": 0.0833,
+        "cer_after": 0.0,
+        "corrections": 2
+      },
+      {
+        "corrupted": "قرأت القصه القصيره أمس",
+        "expected": "قرأت القصة القصيرة أمس",
+        "corrected": "قرأت القصة القصيرة أمس",
+        "exact": true,
+        "cer_before": 0.1053,
+        "cer_after": 0.0,
+        "corrections": 2
+      },
+      {
+        "corrupted": "الترجمه الآليه تتطور بسرعه",
+        "expected": "الترجمة الآلية تتطور بسرعة",
+        "corrected": "الترجمة الآلية تتطور بسرعة",
+        "exact": true,
+        "cer_before": 0.1304,
+        "cer_after": 0.0,
+        "corrections": 3
+      },
+      {
+        "corrupted": "الصفحه الأولى من الكتاب",
+        "expected": "الصفحة الأولى من الكتاب",
+        "corrected": "الصفحة الأولى من الكتاب",
+        "exact": true,
+        "cer_before": 0.05,
+        "cer_after": 0.0,
+        "corrections": 1
+      }
+    ]
+  },
+  "speech": {
+    "dataset": "demo dataset (tiny, hand-written; not a benchmark corpus)",
+    "pairs": 6,
+    "wer": 0.1212,
+    "cer": 0.1149,
+    "note": "Synthetic reference/hypothesis pairs demonstrating the metric code; no ASR model is bundled or evaluated.",
+    "sibling_check": {
+      "module": "arabic_ai.speech_eval",
+      "corpus_wer": 0.1212,
+      "note": "Independent sibling implementation on identical pairs; small differences can come from different normalization choices."
+    }
+  },
+  "timing": {
+    "dataset": "demo dataset (tiny, hand-written; not a benchmark corpus)",
+    "iterations": 5,
+    "corpus_stats": {
+      "iterations": 5,
+      "total_seconds": 0.0906,
+      "ms_per_op": 18.1194,
+      "ops_per_second": 55.2
+    },
+    "dialect": {
+      "iterations": 5,
+      "total_seconds": 0.0004,
+      "ms_per_op": 0.071,
+      "ops_per_second": 14074.9
+    },
+    "ocr_correct": {
+      "iterations": 5,
+      "total_seconds": 0.0093,
+      "ms_per_op": 1.8675,
+      "ops_per_second": 535.5
+    },
+    "eval_one_system": {
+      "iterations": 1,
+      "total_seconds": 0.3817,
+      "ms_per_op": 381.6918,
+      "ops_per_second": 2.6
+    },
+    "rag_keyword": {
+      "iterations": 5,
+      "total_seconds": 0.0178,
+      "ms_per_op": 3.5588,
+      "ops_per_second": 281.0
+    },
+    "rag_tfidf": {
+      "iterations": 5,
+      "total_seconds": 0.0928,
+      "ms_per_op": 18.5665,
+      "ops_per_second": 53.9
+    },
+    "rag_bm25": {
+      "iterations": 5,
+      "total_seconds": 0.0048,
+      "ms_per_op": 0.9659,
+      "ops_per_second": 1035.3
+    }
+  },
+  "wall_seconds": 3.515
+}

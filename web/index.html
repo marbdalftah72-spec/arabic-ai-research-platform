@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة أبحاث الذكاء الاصطناعي العربي | Arabic AI Research Platform</title>
+<meta name="description" content="لوحة أبحاث عربية: مدونات، لهجات، استرجاع معزز بالتوليد، تقييم، تعرف ضوئي، وكلام. بيانات تجريبية صغيرة موثقة بوضوح.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">ع</div>
+      <div>
+        <h1 data-i18n="title">منصة أبحاث الذكاء الاصطناعي العربي</h1>
+        <p class="subtitle" data-i18n="subtitle">مدونات · لهجات · استرجاع معزز بالتوليد · تقييم · تعرف ضوئي · كلام</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="badge badge-demo" data-i18n="demoBadge">بيانات تجريبية صغيرة</span>
+      <button id="langToggle" class="btn btn-ghost" type="button" aria-label="Switch language">EN</button>
+      <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+  <p class="honesty-banner" data-i18n="honesty">
+    تنبيه نطاق صادق: هذه منصة أبحاث وتجريب على مجموعات بيانات تجريبية صغيرة مكتوبة يدويًا.
+    لا تُدرَّب هنا أي نماذج أساس، والأرقام المعروضة مقاسة على البيانات التجريبية نفسها
+    لاختبار الأنابيب والقياس، وليست نتائج معايير منشورة ولا ادعاءات تفوق.
+  </p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Research areas">
+  <button class="tab is-active" role="tab" aria-selected="true" data-tab="corpus" data-i18n="tabCorpus">المدونة</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="dialect" data-i18n="tabDialect">اللهجات</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="rag" data-i18n="tabRag">الاسترجاع والإجابة</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="eval" data-i18n="tabEval">لوحة التقييم</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="ocr" data-i18n="tabOcr">التعرف الضوئي</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="speech" data-i18n="tabSpeech">الكلام</button>
+</nav>
+
+<main>
+  <!-- ===================== CORPUS ===================== -->
+  <section id="panel-corpus" class="panel is-active" role="tabpanel">
+    <div class="grid grid-stats" id="corpusStats"></div>
+    <div class="grid grid-2">
+      <article class="card">
+        <h2 data-i18n="corpusDialects">توزيع اللهجات في المدونة التجريبية</h2>
+        <div class="chart-wrap">
+          <svg id="dialectDonut" viewBox="0 0 220 220" role="img"
+               aria-label="Dialect distribution donut chart"></svg>
+          <ul class="legend" id="dialectLegend"></ul>
+        </div>
+        <p class="note" data-i18n="corpusDialectsNote">١٨ مستندًا تجريبيًا: ١٣ فصحى ومستند واحد لكل لهجة من اللهجات الخمس.</p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="corpusTopTerms">أكثر الكلمات تكرارًا</h2>
+        <canvas id="topTermsChart" width="520" height="300"
+                aria-label="Top terms bar chart"></canvas>
+        <p class="note" data-i18n="measuredNote">أرقام مقاسة بتشغيل أمر إحصاءات المدونة على البيانات التجريبية المدمجة.</p>
+      </article>
+    </div>
+    <article class="card">
+      <h2 data-i18n="corpusDocs">مستندات المدونة التجريبية</h2>
+      <div class="toolbar">
+        <label>
+          <span data-i18n="filterDialect">تصفية باللهجة</span>
+          <select id="corpusDialectFilter"></select>
+        </label>
+        <label>
+          <span data-i18n="searchDocs">بحث في النصوص</span>
+          <input id="corpusSearch" type="search" placeholder="…">
+        </label>
+        <span class="muted" id="corpusCount"></span>
+      </div>
+      <div id="corpusDocs" class="doc-list"></div>
+    </article>
+  </section>
+
+  <!-- ===================== DIALECT ===================== -->
+  <section id="panel-dialect" class="panel" role="tabpanel">
+    <div class="grid grid-2">
+      <article class="card">
+        <h2 data-i18n="dialectTry">جرّب التعرف على اللهجة</h2>
+        <p class="note" data-i18n="dialectHow">
+          محرك تجريبي شفاف يعتمد على معجم كلمات مميزة لكل لهجة، ويعرض الأدلة التي اعتمد عليها.
+          في حزمة بايثون يوجد مصنف نايف بايز مدرب على أمثلة تجريبية مدمجة.
+        </p>
+        <label class="field">
+          <span data-i18n="dialectInput">النص العربي</span>
+          <textarea id="dialectInput" rows="3">أنا عايز أروح السوق دلوقتي علشان الجو حر أوي</textarea>
+        </label>
+        <div class="examples" id="dialectExamples"></div>
+        <button id="dialectRun" class="btn btn-primary" type="button" data-i18n="run">تشغيل</button>
+        <div id="dialectResult" class="result" aria-live="polite"></div>
+      </article>
+      <article class="card">
+        <h2 data-i18n="dialectScores">درجات اللهجات</h2>
+        <canvas id="dialectChart" width="520" height="300"
+                aria-label="Dialect scores bar chart"></canvas>
+        <h3 data-i18n="dialectAccuracy">الدقة المقاسة على المستندات التجريبية الموسومة</h3>
+        <table class="table" id="dialectAccuracyTable"></table>
+        <p class="note" data-i18n="dialectAccuracyNote">
+          مقاسة بتشغيل benchmarks/run_benchmarks.py على ١٨ مستندًا تجريبيًا؛ اختبار دخان لا معيار منشور.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== RAG ===================== -->
+  <section id="panel-rag" class="panel" role="tabpanel">
+    <div class="grid grid-2">
+      <article class="card">
+        <h2 data-i18n="ragTry">اسأل المدونة التجريبية</h2>
+        <p class="note" data-i18n="ragHow">
+          استرجاع بكلمات مفتاحية أو TF-IDF أو BM25 ثم إجابة استخراجية بجمل من المصدر مع استشهادات.
+          عند ضعف الأدلة يمتنع النظام عن الإجابة بدل اختلاق معلومة.
+        </p>
+        <label class="field">
+          <span data-i18n="ragQuestion">السؤال</span>
+          <input id="ragInput" type="text" value="ما الاسترجاع المعزز بالتوليد وكيف يقلل الهلوسة؟">
+        </label>
+        <label class="field">
+          <span data-i18n="ragSystem">نظام الاسترجاع</span>
+          <select id="ragSystem">
+            <option value="tfidf">TF-IDF</option>
+            <option value="bm25">BM25</option>
+            <option value="keyword">Keyword</option>
+          </select>
+        </label>
+        <div class="examples" id="ragExamples"></div>
+        <button id="ragRun" class="btn btn-primary" type="button" data-i18n="ask">اسأل</button>
+        <div id="ragResult" class="result" aria-live="polite"></div>
+      </article>
+      <article class="card">
+        <h2 data-i18n="ragPassages">المقاطع المسترجعة ودرجاتها</h2>
+        <canvas id="ragChart" width="520" height="260"
+                aria-label="Retrieved passage scores chart"></canvas>
+        <div id="ragPassages" class="doc-list"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== EVAL ===================== -->
+  <section id="panel-eval" class="panel" role="tabpanel">
+    <article class="card">
+      <h2 data-i18n="evalTitle">لوحة تقييم أنظمة الاسترجاع والإجابة</h2>
+      <p class="note" data-i18n="evalNote">
+        مقاسة فعليًا بتشغيل eval run على مجموعة أسئلة تجريبية من ١٦ سؤالًا (١٤ قابلة للإجابة
+        وسؤالان بلا إجابة لاختبار الامتناع). ليست قابلة للمقارنة بمعايير عربية منشورة.
+      </p>
+      <div class="toolbar">
+        <label>
+          <span data-i18n="evalSort">الترتيب بحسب</span>
+          <select id="evalSort">
+            <option value="mrr">MRR</option>
+            <option value="recall_at_1">Recall@1</option>
+            <option value="recall_at_3">Recall@3</option>
+            <option value="keyword_f1">Keyword F1</option>
+            <option value="abstention_accuracy">Abstention</option>
+          </select>
+        </label>
+      </div>
+      <table class="table" id="evalTable"></table>
+    </article>
+    <div class="grid grid-2">
+      <article class="card">
+        <h2 data-i18n="evalChartTitle">مقارنة المقاييس</h2>
+        <canvas id="evalChart" width="520" height="320"
+                aria-label="Evaluation metrics grouped bar chart"></canvas>
+      </article>
+      <article class="card">
+        <h2 data-i18n="evalMetricsTitle">شرح المقاييس</h2>
+        <dl class="metrics-glossary">
+          <dt>Recall@k</dt>
+          <dd data-i18n="glossRecall">نسبة الأسئلة التي ظهر مستندها الصحيح ضمن أول k نتائج.</dd>
+          <dt>MRR</dt>
+          <dd data-i18n="glossMrr">متوسط مقلوب رتبة أول نتيجة صحيحة؛ يكافئ وضع الصحيح مبكرًا.</dd>
+          <dt>Keyword F1</dt>
+          <dd data-i18n="glossF1">توافق كلمات الإجابة الاستخراجية مع كلمات مفتاحية متوقعة.</dd>
+          <dt>Abstention</dt>
+          <dd data-i18n="glossAbstain">نسبة الأسئلة بلا إجابة التي امتنع النظام عنها كما يجب.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== OCR ===================== -->
+  <section id="panel-ocr" class="panel" role="tabpanel">
+    <div class="grid grid-2">
+      <article class="card">
+        <h2 data-i18n="ocrTry">جرّب تصحيح أخطاء التعرف الضوئي</h2>
+        <p class="note" data-i18n="ocrHow">
+          مصحح لاحق بقاموس تجريبي صغير يعالج خلط التاء المربوطة بالهاء والألف المقصورة بالياء،
+          ويشرح كل تغيير. في حزمة بايثون مصحح أغنى بمعجم ونموذج ثنائي الكلمات.
+        </p>
+        <label class="field">
+          <span data-i18n="ocrInput">النص المشوه</span>
+          <textarea id="ocrInput" rows="3">الذكاء الاصطناعى يعالج اللغه العربيه في المدرسه الكبيره</textarea>
+        </label>
+        <div class="examples" id="ocrExamples"></div>
+        <button id="ocrRun" class="btn btn-primary" type="button" data-i18n="correct">صحّح</button>
+        <div id="ocrResult" class="result" aria-live="polite"></div>
+      </article>
+      <article class="card">
+        <h2 data-i18n="ocrBench">قبل التصحيح وبعده (أزواج تجريبية اصطناعية)</h2>
+        <canvas id="ocrChart" width="520" height="300"
+                aria-label="OCR before and after chart"></canvas>
+        <table class="table" id="ocrTable"></table>
+        <p class="note" data-i18n="ocrBenchNote">٨ أزواج اصطناعية مقاسة بمشغّل القياس؛ تثبت عمل الأنبوب لا جودة نظام إنتاجي.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== SPEECH ===================== -->
+  <section id="panel-speech" class="panel" role="tabpanel">
+    <div class="grid grid-2">
+      <article class="card">
+        <h2 data-i18n="speechTry">حاسبة معدل خطأ الكلمات والحروف</h2>
+        <p class="note" data-i18n="speechHow">
+          لا يوجد نموذج تعرف على الكلام مدمج؛ هذه أدوات قياس (WER/CER) بمحاذاة ليفنشتاين
+          لتقييم أي نظام خارجي، مع أزواج مرجعية/افتراضية اصطناعية للتوضيح.
+        </p>
+        <label class="field">
+          <span data-i18n="speechRef">النص المرجعي</span>
+          <textarea id="speechRef" rows="2">ذهب الطالب إلى الجامعة في الصباح الباكر</textarea>
+        </label>
+        <label class="field">
+          <span data-i18n="speechHyp">ناتج نظام التعرف (افتراضي)</span>
+          <textarea id="speechHyp" rows="2">ذهب الطالب الى الجامعة في الصباح</textarea>
+        </label>
+        <button id="speechRun" class="btn btn-primary" type="button" data-i18n="compute">احسب</button>
+        <div id="speechResult" class="result" aria-live="polite"></div>
+      </article>
+      <article class="card">
+        <h2 data-i18n="speechPairs">أزواج تجريبية اصطناعية</h2>
+        <canvas id="speechChart" width="520" height="280"
+                aria-label="Per-pair WER chart"></canvas>
+        <table class="table" id="speechTable"></table>
+        <p class="note" id="speechAggregate"></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p data-i18n="footer">
+    منصة أبحاث مفتوحة البنية: كل قسم قابل لاستبدال محركه التجريبي بنموذج أو بيانات حقيقية
+    مع بقاء واجهات القياس نفسها. راجع README ووثائق docs/ لحدود النطاق والأوامر.
+  </p>
+  <p class="muted"><code>PYTHONPATH=src python3 -m arabic_ai --help</code></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

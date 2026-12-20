@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-ai-research-platform"
+version = "0.1.0"
+description = "Pure-Python Arabic NLP research workbench: normalization, dialect ID, RAG with citations, evaluation, OCR correction and speech metrics (demo data, honestly scoped)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ammar Studio" }]
+keywords = ["arabic", "nlp", "rag", "dialect", "evaluation", "ocr", "wer"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Arabic",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = []
+
+[project.scripts]
+arabic-ai = "arabic_ai.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/marbdalftah72-spec/arabic-ai-research-platform"
+
+[tool.setuptools.packages.find]
+where = ["src"]
