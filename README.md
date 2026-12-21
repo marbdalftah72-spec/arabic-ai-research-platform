@@ -268,3 +268,18 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+
+---
+
+## 🖼️ Project Snapshot
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=160&section=header&text=Arabic%20AI%20Research&fontSize=38&fontColor=ffffff&animation=fadeIn" alt="Arabic AI Research Platform cover" width="100%" />
+
+<a href="https://github.com/marbdalftah72-spec/arabic-ai-research-platform"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=arabic-ai-research-platform&theme=tokyonight&hide_border=true" alt="Arabic AI Research Platform card" /></a>
+
+**[🌐 Portfolio](https://marbdalftah72-spec.github.io/portfolio/) · [💼 LinkedIn](https://www.linkedin.com/in/ammar-abdelfttah-4279b0325/) · [🐙 GitHub Profile](https://github.com/marbdalftah72-spec)**
+
+</div>
