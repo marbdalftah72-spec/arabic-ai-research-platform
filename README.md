@@ -13,7 +13,7 @@ and speech metrics (WER/CER) — plus a standalone Arabic-RTL/English
 web dashboard and a benchmark runner.
 
 Built by **Ammar Studio** — AI engineering student, Egypt.
-[LinkedIn](https://www.linkedin.com/in/ammar-abdelfttah-4279b0325/) · [GitHub](https://github.com/marbdalftah72-spec)
+[LinkedIn](https://www.linkedin.com/in/ammar-abdelfattah-ai/) · [GitHub](https://github.com/marbdalftah72-spec)
 
 ## Honest scope — read this first
 
@@ -280,6 +280,6 @@ MIT — see [LICENSE](LICENSE).
 
 <a href="https://github.com/marbdalftah72-spec/arabic-ai-research-platform"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=arabic-ai-research-platform&theme=tokyonight&hide_border=true" alt="Arabic AI Research Platform card" /></a>
 
-**[🌐 Portfolio](https://marbdalftah72-spec.github.io/portfolio/) · [💼 LinkedIn](https://www.linkedin.com/in/ammar-abdelfttah-4279b0325/) · [🐙 GitHub Profile](https://github.com/marbdalftah72-spec)**
+**[🌐 Portfolio](https://marbdalftah72-spec.github.io/portfolio/) · [💼 LinkedIn](https://www.linkedin.com/in/ammar-abdelfattah-ai/) · [🐙 GitHub Profile](https://github.com/marbdalftah72-spec)**
 
 </div>
